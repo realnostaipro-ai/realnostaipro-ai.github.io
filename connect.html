@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Подключение YouTube-канала · Realnost AI Publisher</title><style>body{margin:0;background:#0d0d0f;color:#e8e6e3;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:48px 22px 64px}h1{font-size:30px;margin:0 0 6px}h2{font-size:19px;margin:34px 0 8px}
+.k{color:#9a948c;font-size:13px;letter-spacing:.14em;text-transform:uppercase}a{color:#d8c7a8}nav{margin:18px 0 30px;display:flex;gap:18px}
+.ru{margin-top:48px;padding-top:24px;border-top:1px solid #2a2a2e;color:#bdb8b1}footer{margin-top:48px;color:#77726c;font-size:13px}.box{margin:22px 0;padding:18px 20px;border:1px solid #2a2a2e;border-radius:14px;background:#151518}
+.btn{display:inline-block;margin:8px 0;padding:14px 26px;border:0;border-radius:12px;background:#d8c7a8;color:#111;font:600 17px system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.code{display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:14px;border-radius:10px;border:1px solid #3a3a40;background:#0d0d0f;color:#fff;font:15px/1.4 ui-monospace,Consolas,monospace;word-break:break-all}
+ol li{margin:6px 0}.muted{color:#9a948c;font-size:14px}.hide{display:none}</style></head><body><main><p class="k">Realnost AI Publisher</p>
+<div id="start"><h1>Подключение YouTube-канала</h1>
+<p>Вас попросили подключить канал, чтобы студия Realnost AI могла загружать на него подготовленные для вас ролики. Программа получает только право загружать видео и видеть название канала. Удалять, менять ваши ролики или читать почту она не может.</p>
+<div class="box"><ol>
+<li>Нажмите кнопку ниже и войдите в аккаунт Google, <b>на котором ваш YouTube-канал</b>. Если Google предложит выбрать канал, выберите нужный.</li>
+<li>Google покажет предупреждение «Приложение не проверено»: программа сейчас проходит проверку. Нажмите <b>«Дополнительно»</b>, затем <b>«Перейти на сайт приложения Realnost AI Publisher»</b>.</li>
+<li>Отметьте <b>«Выбрать все»</b> и нажмите <b>«Продолжить»</b>.</li>
+<li>Вернётесь на эту страницу с кодом. Скопируйте его и <b>сразу</b> отправьте тому, кто прислал ссылку: код действует около 10 минут.</li></ol>
+<a class="btn" id="go" href="#">Подключить YouTube-канал</a></div>
+<p class="muted">Отключить доступ можно в любой момент: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. <a href="privacy.html">Политика конфиденциальности</a> · <a href="terms.html">Условия</a> · <a href="index.html">О программе</a></p>
+<p class="muted">English: press the button, sign in with the Google account that owns your YouTube channel, approve access, then send the code shown here to the person who sent you this link.</p></div>
+<div id="done" class="hide"><h1>Готово, осталось одно действие</h1>
+<p>Скопируйте код и <b>сразу</b> отправьте его тому, кто прислал вам ссылку (действует около 10 минут):</p>
+<textarea class="code" id="code" rows="4" readonly></textarea>
+<button class="btn" id="copy">Скопировать код</button> <span id="copied" class="muted"></span>
+<p class="muted">После этого страницу можно закрыть. / Copy the code and send it to the person who sent you the link.</p></div>
+<div id="err" class="hide"><h1>Доступ не выдан</h1><p>Google вернул ответ: <b id="errtxt"></b>. Попробуйте ещё раз.</p><a class="btn" href="connect.html">Начать заново</a></div>
+<footer>Realnost AI · <a href="mailto:realnost.ai.pro@gmail.com">realnost.ai.pro@gmail.com</a></footer></main>
+<script>
+(function(){
+var CID="432011049125-5ilul0ii6bvhqks3uetjga2fg2ravqo1.apps.googleusercontent.com", q=new URLSearchParams(location.search), redirect=location.origin+location.pathname;
+var scopes="https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly";
+if(q.get("code")){
+ var c=q.get("code"), st=q.get("state")||"";
+ document.getElementById("start").className="hide"; document.getElementById("done").className="";
+ document.getElementById("code").value=(st?st+":":"")+c;
+ history.replaceState(null,"",redirect);
+ document.getElementById("copy").onclick=function(){var t=document.getElementById("code");t.select();
+  (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand("copy");})
+  .finally(function(){document.getElementById("copied").textContent="Скопировано ✓";});};
+ return;}
+if(q.get("error")){document.getElementById("start").className="hide";document.getElementById("err").className="";
+ document.getElementById("errtxt").textContent=q.get("error");history.replaceState(null,"",redirect);return;}
+var p=new URLSearchParams({client_id:CID,redirect_uri:redirect,response_type:"code",scope:scopes,
+ access_type:"offline",prompt:"consent select_account",include_granted_scopes:"true",state:(q.get("c")||"").replace(/[^a-z0-9_-]/gi,"").slice(0,32)});
+document.getElementById("go").href="https://accounts.google.com/o/oauth2/v2/auth?"+p.toString();
+})();
+</script></body></html>
