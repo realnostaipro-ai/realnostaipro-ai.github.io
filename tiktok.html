@@ -31,9 +31,10 @@ if(q.get("code")){
  document.getElementById("start").className="hide"; document.getElementById("done").className="";
  document.getElementById("code").value=(st?st+":":"")+c;
  history.replaceState(null,"",redirect);
- document.getElementById("copy").onclick=function(){var t=document.getElementById("code");t.select();
-  (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).catch(function(){document.execCommand("copy");})
-  .finally(function(){document.getElementById("copied").textContent="Скопировано ✓";});};
+ document.getElementById("copy").onclick=function(){var t=document.getElementById("code"),m=document.getElementById("copied");t.select();
+  function ok(){m.textContent="Скопировано ✓";}
+  function manual(){var r=false;try{r=document.execCommand("copy");}catch(e){} m.textContent=r?"Скопировано ✓":"Не получилось скопировать: код выделен, скопируйте вручную";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(ok,manual);}else{manual();}};
  return;}
 if(q.get("error")){document.getElementById("start").className="hide";document.getElementById("err").className="";
  document.getElementById("errtxt").textContent=q.get("error");history.replaceState(null,"",redirect);return;}
